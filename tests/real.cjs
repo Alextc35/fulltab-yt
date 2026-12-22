@@ -106,8 +106,18 @@ const ext = path.resolve(__dirname, '../extension');
     await page.mouse.move(450,440);
     assert.equal(await player.locator('.ft-tip').count(),0);
     await page.screenshot({path:'tests/fulltab.png'});
-    await page.setViewportSize({width:720,height:545});
-    await check(true);
+    // Cruzar el cambio de distribución de YouTube al maximizar y restaurar.
+    const video = player.locator('video.html5-main-video').first();
+    const originalVideo = await video.elementHandle();
+    for (const [width,height] of [[910,631],[1912,947],[910,631],[1912,947],[720,545]]) {
+      await page.setViewportSize({width,height});
+      await check(true);
+      assert.ok(await player.evaluate(el => el.matches(':popover-open')));
+      assert.ok(await video.evaluate((el,original) => el === original, originalVideo));
+      const bounds = await video.boundingBox();
+      assert.ok(bounds && bounds.width > 0 && bounds.height > 0);
+    }
+    await originalVideo.dispose();
     await press('Shift+t');
     await check(false);
     await page.setViewportSize({width:1366,height:768});

@@ -346,6 +346,15 @@
         }
     });
 
+    // Al cambiar de distribución, YouTube puede mover el reproductor
+    // y cerrar el popover sin emitir un evento toggle.
+
+    const playerResizeObserver = new ResizeObserver(() => {
+        if (activePlayer && !activePlayer.matches(':popover-open')) {
+            scheduleSync();
+        }
+    });
+
     const controlsObserver = new MutationObserver(records => {
 
         // Ignorar las modificaciones del tooltip propio.
@@ -498,6 +507,7 @@
             player.classList.add('ft-view');
 
             player.showPopover();
+            playerResizeObserver.observe(player);
 
             const layout = getPlayerLayout(player);
 
@@ -513,6 +523,7 @@
 
         } else {
             cinemaObserver.disconnect();
+            playerResizeObserver.disconnect();
 
             activePlayer = null;
 
@@ -716,14 +727,16 @@
             ? getPlayer()
             : null;
 
-        if (
-            activePlayer &&
-            (
-                activePlayer !== player ||
-                !activePlayer.matches(':popover-open')
-            )
-        ) {
+        if (activePlayer && activePlayer !== player) {
             exitFullTab(false);
+        } else if (activePlayer && !activePlayer.matches(':popover-open')) {
+            if (isFullscreen() || isCinemaMode(player)) {
+                exitFullTab(false);
+            } else {
+                // Recuperar la capa sin reiniciar el vídeo ni la animación.
+                activePlayer.showPopover();
+                window.dispatchEvent(new Event('resize'));
+            }
         }
 
         if (!player) {
