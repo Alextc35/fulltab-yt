@@ -1,0 +1,57 @@
+/* Tooltips de los botones personalizados */
+#movie_player .ft-tip {
+  position: absolute;
+  z-index: 1000;
+  pointer-events: none;
+  transform: translateX(-50%);
+  display: block;
+  opacity: 1;
+  width: max-content;
+  top: auto;
+}
+
+/* Ocultación de tooltips junto a los controles de YouTube */
+#movie_player.ytp-autohide .ft-tip { visibility: hidden; }
+
+/* Bloqueo del desplazamiento durante el modo FullTab */
+html.ft-lock, html.ft-lock body { overflow: hidden !important; }
+
+/* Expansión del reproductor a toda la pestaña */
+#movie_player.ft-view:popover-open {
+  position: fixed !important;
+  inset: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: none !important;
+  max-height: none !important;
+  overflow: hidden !important;
+  background: black !important;
+  color: white;
+}
+
+/* Botones personalizados de FullTab e Imagen en Imagen */
+#movie_player :is(.ft-toggle,.ft-pip) {
+  position: relative;
+
+  & svg {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 24px;
+    height: 24px;
+    margin: auto !important;
+    transform: none !important;
+    fill: none;
+    stroke: white;
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+}
+
+/* Ocultación de botones en pantalla completa y minirreproductor */
+#movie_player.ytp-fullscreen :is(.ft-toggle,.ft-pip),
+#movie_player.ytp-player-minimized :is(.ft-toggle,.ft-pip) { display: none !important; }
