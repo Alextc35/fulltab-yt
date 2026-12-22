@@ -79,7 +79,7 @@ Si estás escribiendo en el buscador o en un comentario, haz clic en el reproduc
 <details>
 <summary><strong>Desarrollo, pruebas y capturas</strong></summary>
 
-La versión **1.0.0** usa Manifest V3 y se carga directamente desde [`extension/`](extension/). No requiere compilación. Node.js y Playwright solo se usan para las pruebas y la generación de recursos.
+La versión **1.0.1** usa Manifest V3 y se carga directamente desde [`extension/`](extension/). No requiere compilación. Node.js y Playwright solo se usan para las pruebas y la generación de recursos.
 
 Desde la raíz del proyecto, prepara el navegador de pruebas y ejecuta la comprobación en YouTube.
 
