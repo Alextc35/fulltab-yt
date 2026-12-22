@@ -13,7 +13,8 @@
   <a href="#instalación">Instalación</a> ·
   <a href="#modo-fulltab">Modo FullTab</a> ·
   <a href="#modo-imagen-en-imagen">Modo Imagen en Imagen</a> ·
-  <a href="#atajos">Atajos</a>
+  <a href="#atajos">Atajos</a> ·
+  <a href="LICENSE">MIT License</a>
 </p>
 
 | Vista predeterminada | Modo FullTab |
@@ -54,7 +55,7 @@ Para seguir viendo el vídeo mientras trabajas en otra aplicación, ábrelo en l
 | 1 · Abrir la ventana flotante | 2 · Devolver el vídeo a la pestaña |
 | :--- | :--- |
 | ![Botón de imagen en imagen con una ventana pequeña abajo a la derecha](docs/images/activar-pip.png) | ![Botón de salida con una flecha hacia la ventana superior izquierda](docs/images/salir-pip.png) |
-| Pulsa **Modo imagen en imagen** o <kbd>P</kbd>. Mueve la ventana a una esquina y ajusta su tamaño. | Vuelve a la pestaña de YouTube y pulsa **Salir imagen en imagen** o <kbd>P</kbd>. |
+| Pulsa **Modo Imagen en Imagen** o <kbd>P</kbd>. Mueve la ventana a una esquina y ajusta su tamaño. | Vuelve a la pestaña de YouTube y pulsa **Salir de Imagen en Imagen** o <kbd>P</kbd>. |
 
 **¿El reproductor se ha quedado en negro?** Es normal. Mientras el vídeo se reproduce en la ventana flotante, YouTube reserva su espacio en la página. Puedes cambiar entre FullTab, modo cine y vista predeterminada sin interrumpir la reproducción flotante.
 
@@ -100,5 +101,6 @@ Las pruebas en YouTube y las capturas dependen de la disponibilidad de los víde
 <p align="center">
   Creado por <strong>Alejandro Téllez Corona</strong><br>
   <a href="https://www.linkedin.com/in/alejandrotellezcorona/">LinkedIn</a> ·
-  <a href="https://github.com/Alextc35/newdesktab">New DeskTab</a>
+  <a href="https://github.com/Alextc35/newdesktab">New DeskTab</a> ·
+  <a href="LICENSE">MIT License</a>
 </p>
