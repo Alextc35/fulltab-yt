@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "FullTab para YouTube",
   "description": "Amplía el vídeo a toda la pestaña con Mayús + T o abre una ventana flotante con P.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "minimum_chrome_version": "114",
   "icons": {
     "16": "icons/16.png",
