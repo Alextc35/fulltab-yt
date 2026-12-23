@@ -48,6 +48,8 @@ Si tienes YouTube a un lado de la pantalla, puedes aprovechar toda esa ventana s
 
 Puedes pasar directamente de FullTab a **Modo cine** con <kbd>T</kbd>. Para hacer el camino inverso, pulsa <kbd>Shift</kbd> + <kbd>T</kbd>.
 
+Si haces doble clic en el vídeo desde FullTab, entrarás en pantalla completa. Haz doble clic otra vez para volver a FullTab.
+
 ## Modo Imagen en Imagen
 
 Para seguir viendo el vídeo mientras trabajas en otra aplicación, ábrelo en la ventana flotante de Chromium.

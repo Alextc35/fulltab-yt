@@ -644,8 +644,40 @@
 
 
     // ==================================================
-    // ATAJOS DESDE PANTALLA COMPLETA
+    // SALIDA DE PANTALLA COMPLETA
     // ==================================================
+
+    function restoreFullTabAfterFullscreen(player) {
+        if (!player || activePlayer || pendingFrameId) {
+            return;
+        }
+
+        const deadline = performance.now() + CONFIG.CINEMA_TIMEOUT;
+        let stableFrames = 0;
+
+        function waitForFullscreenExit() {
+            pendingFrameId = 0;
+
+            if (
+                player !== getPlayer() ||
+                !isWatchPage() ||
+                performance.now() > deadline
+            ) {
+                return;
+            }
+
+            stableFrames = isFullscreen() ? 0 : stableFrames + 1;
+
+            if (stableFrames >= CONFIG.STABLE_FRAMES) {
+                enterFullTab();
+                return;
+            }
+
+            pendingFrameId = requestAnimationFrame(waitForFullscreenExit);
+        }
+
+        pendingFrameId = requestAnimationFrame(waitForFullscreenExit);
+    }
 
     async function leaveFullscreenForShortcut(pipKey) {
         const player = getPlayer();
@@ -672,35 +704,9 @@
 
             // YouTube restaura por sí mismo la vista normal o el modo cine.
 
-            if (!restoreFullTab || player !== getPlayer() || !isWatchPage()) {
-                return;
+            if (restoreFullTab) {
+                restoreFullTabAfterFullscreen(player);
             }
-
-            const deadline = performance.now() + CONFIG.CINEMA_TIMEOUT;
-            let stableFrames = 0;
-
-            function waitForFullscreenExit() {
-                pendingFrameId = 0;
-
-                if (
-                    player !== getPlayer() ||
-                    !isWatchPage() ||
-                    performance.now() > deadline
-                ) {
-                    return;
-                }
-
-                stableFrames = isFullscreen() ? 0 : stableFrames + 1;
-
-                if (stableFrames >= CONFIG.STABLE_FRAMES) {
-                    enterFullTab();
-                    return;
-                }
-
-                pendingFrameId = requestAnimationFrame(waitForFullscreenExit);
-            }
-
-            pendingFrameId = requestAnimationFrame(waitForFullscreenExit);
 
         } catch (error) {
             console.warn('[FullTab]', error);
@@ -949,8 +955,9 @@
         if (document.fullscreenElement) {
             fullTabBeforeFullscreen ||= Boolean(activePlayer);
             exitFullTab(false);
-        } else {
+        } else if (fullTabBeforeFullscreen) {
             fullTabBeforeFullscreen = false;
+            restoreFullTabAfterFullscreen(getPlayer());
         }
     }, true);
 

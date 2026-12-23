@@ -162,7 +162,7 @@ const ext = path.resolve(__dirname, '../extension');
     await check(false);
     assert.equal(await theater(),0);
     for (const mode of ['default','cinema','fulltab']) {
-      const cases = [['p','f'],['Shift+t','button']];
+      const cases = [['double','double'],['p','f'],['Shift+t','button']];
       if (mode === 'fulltab') cases.push(['p','button'],['p','double']);
       for (const [shortcut, entry] of cases) {
         console.log('Pantalla completa', mode, entry, shortcut);
@@ -179,11 +179,12 @@ const ext = path.resolve(__dirname, '../extension');
         await page.waitForFunction(()=>!!document.fullscreenElement);
         await btn.waitFor({state:'hidden'});
         await pip.waitFor({state:'hidden'});
-        await press(shortcut);
+        if (shortcut === 'double') await player.dblclick();
+        else await press(shortcut);
         await page.waitForFunction(()=>!document.fullscreenElement);
         await floating(shortcut === 'p');
         await check(mode === 'fulltab' || shortcut === 'Shift+t');
-        assert.equal(await theater(),Number(mode === 'cinema' && shortcut === 'p'));
+        assert.equal(await theater(),Number(mode === 'cinema' && shortcut !== 'Shift+t'));
         if (shortcut === 'p') {
           await press('p');
           await floating(false);
