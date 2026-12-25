@@ -47,6 +47,38 @@ const out = path.resolve(__dirname, '../docs/images');
       await page.screenshot({path:file,clip,...(detail?{}:{quality:90})});
       console.log(file);
     }
+    async function captureVolume() {
+      await player.locator('.ytp-mute-button').first().hover();
+      const panel = player.locator('.ytp-volume-panel.ft-volume');
+      await panel.waitFor();
+      await page.waitForTimeout(400);
+      const box = await panel.boundingBox();
+      const frame = await player.boundingBox();
+      const unit = await panel.evaluate(el => parseFloat(getComputedStyle(el).getPropertyValue('--ft-unit')));
+      if (!box || !frame || !unit) throw new Error('No se pudo medir la barra de volumen');
+      const clip = {x:frame.x,y:frame.y+frame.height-116,width:408,height:116};
+      const move = level => page.mouse.move(box.x+6+unit*level/100,box.y+box.height/2,{steps:10});
+      await move(50);
+      await page.mouse.down();
+      try {
+        for (const level of [100,200,300,400]) {
+          await move(level);
+          await player.locator('.ft-volume-value').filter({hasText:'Volumen '+level+' %'}).waitFor();
+          await page.waitForTimeout(350);
+          const file = path.join(out,'volumen-'+level+'.png');
+          await page.screenshot({path:file,clip});
+          console.log(file);
+        }
+        await move(100);
+      } finally {
+        await page.mouse.up();
+      }
+    }
+    if (process.argv.includes('--volume-only')) {
+      await full.click();
+      await page.waitForTimeout(500);
+      return await captureVolume();
+    }
     await capture('youtube',full,'Modo FullTab');
     await capture('activar-fulltab',full,'Modo FullTab',true);
     await full.click();
@@ -59,5 +91,6 @@ const out = path.resolve(__dirname, '../docs/images');
     await capture('salir-pip',pip,'Salir de Imagen en Imagen',true);
     await pip.click();
     await page.waitForFunction(() => !document.pictureInPictureElement);
+    await captureVolume();
   } finally { await ctx.close(); }
 })();

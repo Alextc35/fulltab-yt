@@ -13,6 +13,7 @@
   <a href="#instalación">Instalación</a> ·
   <a href="#modo-fulltab">Modo FullTab</a> ·
   <a href="#modo-imagen-en-imagen">Modo Imagen en Imagen</a> ·
+  <a href="#volumen">Volumen</a> ·
   <a href="#atajos">Atajos</a> ·
   <a href="LICENSE">MIT License</a>
 </p>
@@ -61,6 +62,25 @@ Para seguir viendo el vídeo mientras trabajas en otra aplicación, ábrelo en l
 
 **¿El reproductor se ha quedado en negro?** Es normal. Mientras el vídeo se reproduce en la ventana flotante, YouTube reserva su espacio en la página. Puedes cambiar entre FullTab, modo cine y vista predeterminada sin interrumpir la reproducción flotante.
 
+## Volumen
+
+Pasa el ratón por el altavoz y arrastra el control hacia la derecha. La barra se amplía por tramos **sin subir el volumen por sí sola**. Puedes seguir arrastrando sin soltar el botón.
+
+| 1 · Volumen original al 100 % | 2 · Amplificación al 200 % |
+| :--- | :--- |
+| ![Barra blanca al 100 % con el siguiente tramo disponible](docs/images/volumen-100.png) | ![Barra al 200 % con el primer tramo de amplificación en rojo](docs/images/volumen-200.png) |
+| El tramo blanco llega al máximo de YouTube. La barra se alarga hasta el **200 %**. | El rojo indica la amplificación adicional. Al alcanzar el **200 %**, se abre el tramo siguiente. |
+
+| 3 · Amplificación al 300 % | 4 · Volumen máximo al 400 % |
+| :--- | :--- |
+| ![Barra al 300 % con el último tramo disponible](docs/images/volumen-300.png) | ![Barra al 400 % con los tres tramos de amplificación completos](docs/images/volumen-400.png) |
+| Al llegar al **300 %**, la barra se expande por última vez. | El **400 %** es el límite. Arrastra hacia la izquierda para reducir la amplificación. |
+
+Para afinar el ajuste, usa la rueda sobre el control o las flechas con la barra enfocada. Cada paso equivale a cinco puntos porcentuales.
+
+> [!NOTE]
+> La amplificación se reinicia al cambiar de vídeo. Sube el volumen poco a poco. Si el sonido se distorsiona, reduce la ganancia. Algunos vídeos protegidos no permiten amplificación.
+
 ## Atajos
 
 | Tecla | Acción en la pestaña de YouTube |
@@ -88,10 +108,11 @@ Desde la raíz del proyecto, prepara el navegador de pruebas y ejecuta la compro
 ```powershell
 npm ci --prefix tests
 node tests/node_modules/playwright/cli.js install chromium --no-shell
+node tests/volume.cjs
 node tests/real.cjs
 ```
 
-- [`tests/screenshots.cjs`](tests/screenshots.cjs) captura el vídeo de New DeskTab y los controles en un perfil temporal de Chromium. Ejecuta `node tests/screenshots.cjs` para regenerar las seis imágenes de esta guía.
+- [`tests/screenshots.cjs`](tests/screenshots.cjs) captura el vídeo de New DeskTab y los controles en un perfil temporal de Chromium. Ejecuta `node tests/screenshots.cjs` para regenerar las diez imágenes de esta guía o `node tests/screenshots.cjs --volume-only` para actualizar solo las cuatro de volumen.
 - [`tests/icons.cjs`](tests/icons.cjs) genera los cuatro tamaños del logo. Se ejecuta con `node tests/icons.cjs`.
 
 Las pruebas en YouTube y las capturas dependen de la disponibilidad de los vídeos y del sitio. Los SVG de [LinkedIn](https://cdn.jsdelivr.net/npm/simple-icons@11.15.0/icons/linkedin.svg) y [GitHub](https://cdn.jsdelivr.net/npm/simple-icons@11.15.0/icons/github.svg) proceden de Simple Icons 11.15.0.
