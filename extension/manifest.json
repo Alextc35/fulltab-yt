@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "FullTab para YouTube",
-  "description": "Amplía el vídeo a toda la pestaña con Mayús + T o abre una ventana flotante con P.",
+  "description": "Amplía el vídeo con Mayús + T, abre una ventana flotante con P y ajusta el volumen hasta el 400 %.",
   "version": "1.0.2",
   "minimum_chrome_version": "114",
   "icons": {
@@ -17,7 +17,12 @@
   "content_scripts": [{
     "matches": ["https://www.youtube.com/*"],
     "js": ["fulltab.js"],
-    "css": ["fulltab.css"],
+    "css": ["fulltab.css", "volume.css"],
+    "run_at": "document_start"
+  }, {
+    "matches": ["https://www.youtube.com/*"],
+    "js": ["volume.js"],
+    "world": "MAIN",
     "run_at": "document_start"
   }]
 }

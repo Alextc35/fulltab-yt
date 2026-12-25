@@ -13,7 +13,7 @@ const ext = path.resolve(__dirname, '../extension');
     const panel = await ctx.newPage();
     await panel.goto('file:///' + path.join(ext, 'panel.html'));
     assert.equal(await panel.locator('a').count(), 2);
-    assert.deepEqual((await panel.locator('li').allTextContents()).map(s=>s.trim().replace(/\s+/g,' ')), ['Modo FullTab Shift + T','Modo Imagen en Imagen P']);
+    assert.deepEqual((await panel.locator('li').allTextContents()).map(s=>s.trim().replace(/\s+/g,' ')), ['Modo FullTab Shift + T','Modo Imagen en Imagen P','Volumen 0 – 400 %']);
     assert.doesNotMatch(await panel.locator('body').innerText(),/Esc/);
     await panel.locator('body').screenshot({path:'tests/panel.png'});
     await panel.close();

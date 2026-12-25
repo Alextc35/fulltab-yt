@@ -1,0 +1,69 @@
+/* La barra conserva el botón de silencio y la apertura nativa de YouTube. */
+#movie_player .ytp-volume-panel.ft-volume {
+  touch-action: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: width 210ms cubic-bezier(.2,.8,.25,1), margin 180ms ease;
+}
+
+#movie_player .ft-volume:is(.ytp-volume-control-hover, :focus-visible, .ft-dragging),
+#movie_player .ytp-volume-area:hover .ft-volume {
+  width: var(--ft-width) !important;
+}
+
+#movie_player .ft-compact-volume:has(.ytp-volume-area:hover, .ft-dragging, .ft-volume:focus-visible) .ytp-time-display,
+#movie_player .ft-small-volume:has(.ytp-volume-area:hover, .ft-dragging, .ft-volume:focus-visible) :is(.ft-toggle, .ft-pip) {
+  display: none !important;
+}
+
+#movie_player .ft-volume .ytp-volume-slider {
+  width: 100% !important;
+  position: relative;
+  overflow: hidden;
+}
+
+#movie_player .ft-volume .ytp-volume-slider::before {
+  content: "";
+  position: absolute;
+  inset: calc(50% - 1.5px) 6px auto;
+  height: 3px;
+  border-radius: 2px;
+  background:
+    repeating-linear-gradient(to right, transparent 0 calc(var(--ft-unit) - 1px), #191919 0 var(--ft-unit)),
+    linear-gradient(to right, white 0 var(--ft-unit), #ff3659 var(--ft-unit)) left / var(--ft-level) 100% no-repeat,
+    #ffffff52;
+}
+
+#movie_player .ft-volume .ytp-volume-slider-handle {
+  left: var(--ft-level) !important;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: white;
+}
+
+#movie_player .ft-volume .ytp-volume-slider-handle::before,
+#movie_player .ft-volume .ytp-volume-slider-handle::after {
+  display: none !important;
+}
+
+#movie_player:has(> .ft-volume-value):has(.ft-volume:is(:hover, .ft-dragging, :focus-visible)) .ytp-tooltip.ytp-bottom:not(.ft-tip) {
+  visibility: hidden !important;
+}
+
+#movie_player .ft-volume-value {
+  position: absolute;
+  z-index: 1001;
+  pointer-events: none;
+  transform: translateX(-50%);
+  font: 500 13px/17px Roboto, Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: white;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: rgb(0 0 0 / 75%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #movie_player .ytp-volume-panel.ft-volume { transition: none; }
+}
